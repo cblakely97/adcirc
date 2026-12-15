@@ -854,10 +854,10 @@ contains
 
       ! Interpolate w.r.t. time
       ! @jasonfleming: Add CALM handling.
+      WTRATIO = (TIMELOC - CastTime(i - 1))/(CastTime(i) - CastTime(i - 1))
       LonOut = Lon(i - 1) + WTRATIO*(Lon(i) - lon(i - 1))
       LatOut = Lat(i - 1) + WTRATIO*(Lat(i) - lat(i - 1))
       if ((trim(castType(i)) /= 'CALM') .and. trim(castType(i - 1)) /= 'CALM') then
-         WTRATIO = (TIMELOC - CastTime(i - 1))/(CastTime(i) - CastTime(i - 1))
          CPressOut = CPress(i - 1) + WTRATIO*(CPress(i) - CPress(i - 1))
          SpdOut = Spd(i - 1) + WTRATIO*(Spd(i) - Spd(i - 1))
          RRPOut = RRP(i - 1) + WTRATIO*(RRP(i) - RRP(i - 1))
